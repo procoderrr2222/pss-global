@@ -18,29 +18,28 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// 1. Parse Input (Supports both JSON payload and standard form-data)
-$rawInput = file_get_contents('php://input');
-$data = [];
-
-if (!empty($rawInput)) {
-    $decoded = json_decode($rawInput, true);
-    if (is_array($decoded)) {
-        $data = $decoded;
+// 1. Parse Input (Supports multipart/form-data, standard POST, and JSON payload)
+$data = $_POST;
+if (empty($data)) {
+    $rawInput = file_get_contents('php://input');
+    if (!empty($rawInput)) {
+        $decoded = json_decode($rawInput, true);
+        if (is_array($decoded)) {
+            $data = $decoded;
+        }
     }
 }
 
-// Fallback to $_POST if JSON wasn't parsed
-if (empty($data)) {
-    $data = $_POST;
-}
-
 // 2. Extract and Sanitize Fields
-$name    = isset($data['name']) ? trim(strip_tags($data['name'])) : (isset($data['full_name']) ? trim(strip_tags($data['full_name'])) : '');
-$company = isset($data['company']) ? trim(strip_tags($data['company'])) : '';
-$email   = isset($data['email']) ? filter_var(trim($data['email']), FILTER_SANITIZE_EMAIL) : '';
-$phone   = isset($data['phone']) ? trim(strip_tags($data['phone'])) : '';
-$service = isset($data['service']) ? trim(strip_tags($data['service'])) : 'General Enquiry';
-$message = isset($data['message']) ? trim(strip_tags($data['message'])) : '';
+$enquiryType   = isset($data['enquiry_type']) && $data['enquiry_type'] === 'applicant' ? 'applicant' : 'company';
+$name          = isset($data['name']) ? trim(strip_tags($data['name'])) : (isset($data['full_name']) ? trim(strip_tags($data['full_name'])) : '');
+$company       = isset($data['company']) ? trim(strip_tags($data['company'])) : '';
+$applicantRole = isset($data['applicant_role']) ? trim(strip_tags($data['applicant_role'])) : '';
+$experience    = isset($data['experience']) ? trim(strip_tags($data['experience'])) : '';
+$email         = isset($data['email']) ? filter_var(trim($data['email']), FILTER_SANITIZE_EMAIL) : '';
+$phone         = isset($data['phone']) ? trim(strip_tags($data['phone'])) : '';
+$service       = isset($data['service']) ? trim(strip_tags($data['service'])) : 'General Enquiry';
+$message       = isset($data['message']) ? trim(strip_tags($data['message'])) : '';
 
 // 3. Validation
 $errors = [];
@@ -50,8 +49,76 @@ if (empty($name)) {
 if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors[] = 'A valid email address is required.';
 }
-if (empty($message)) {
-    $errors[] = 'A message or enquiry description is required.';
+
+$attachments = [];
+$resumeFilenameDisplay = '';
+$resumeSizeDisplay = '';
+
+if ($enquiryType === 'applicant') {
+    if (empty($applicantRole)) {
+        $errors[] = 'Target role or key skills are required.';
+    }
+
+    if (!isset($_FILES['resume']) || $_FILES['resume']['error'] === UPLOAD_ERR_NO_FILE) {
+        $errors[] = 'Please attach your resume (PDF, DOC, or DOCX).';
+    } elseif ($_FILES['resume']['error'] !== UPLOAD_ERR_OK) {
+        $errCode = $_FILES['resume']['error'];
+        if ($errCode === UPLOAD_ERR_INI_SIZE || $errCode === UPLOAD_ERR_FORM_SIZE) {
+            $errors[] = 'Resume file exceeds the maximum allowed upload size (5 MB).';
+        } else {
+            $errors[] = 'Resume upload failed. Please try again.';
+        }
+    } else {
+        $fileTmp  = $_FILES['resume']['tmp_name'];
+        $fileSize = (int) $_FILES['resume']['size'];
+        $origName = basename($_FILES['resume']['name']);
+        $ext      = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
+
+        $allowedExts = ['pdf', 'doc', 'docx'];
+        if (!in_array($ext, $allowedExts, true)) {
+            $errors[] = 'Unsupported resume format. Please upload a PDF, DOC, or DOCX file.';
+        } elseif ($fileSize <= 0 || $fileSize > 5 * 1024 * 1024) {
+            $errors[] = 'Resume file must be between 1 byte and 5 MB.';
+        } else {
+            if (function_exists('finfo_open')) {
+                $finfo = finfo_open(FILEINFO_MIME_TYPE);
+                $mime  = $finfo ? finfo_file($finfo, $fileTmp) : '';
+                if ($finfo) finfo_close($finfo);
+                $allowedMimes = [
+                    'application/pdf',
+                    'application/msword',
+                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                    'application/zip',
+                    'application/octet-stream'
+                ];
+                if (!empty($mime) && !in_array($mime, $allowedMimes, true)) {
+                    $errors[] = 'Invalid resume file content detected. Please upload a valid PDF, DOC, or DOCX.';
+                }
+            }
+
+            if (empty($errors)) {
+                $fileContent = file_get_contents($fileTmp);
+                if ($fileContent === false) {
+                    $errors[] = 'Unable to read uploaded resume file.';
+                } else {
+                    $safeFilename = preg_replace('/[^a-zA-Z0-9._-]/', '_', $origName);
+                    if (empty($safeFilename)) {
+                        $safeFilename = 'resume.' . $ext;
+                    }
+                    $attachments[] = [
+                        'filename' => $safeFilename,
+                        'content'  => base64_encode($fileContent)
+                    ];
+                    $resumeFilenameDisplay = htmlspecialchars($safeFilename);
+                    $resumeSizeDisplay = round($fileSize / 1024, 1) . ' KB';
+                }
+            }
+        }
+    }
+} else {
+    if (empty($message)) {
+        $errors[] = 'A message or enquiry description is required.';
+    }
 }
 
 if (!empty($errors)) {
@@ -70,16 +137,84 @@ $recipients = [
     'puchakayala.praneeth2027@mastersunion.org'
 ];
 
-$companyDisplay = !empty($company) ? htmlspecialchars($company) : 'Not Specified';
-$phoneDisplay   = !empty($phone) ? htmlspecialchars($phone) : 'Not Provided';
-$serviceDisplay = htmlspecialchars($service);
-$nameDisplay    = htmlspecialchars($name);
-$emailDisplay   = htmlspecialchars($email);
-$messageDisplay = nl2br(htmlspecialchars($message));
-$timestamp      = date('d M Y, h:i A T');
-$ipAddress      = $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
+$companyDisplay    = !empty($company) ? htmlspecialchars($company) : 'Not Specified';
+$roleDisplay       = !empty($applicantRole) ? htmlspecialchars($applicantRole) : 'Not Specified';
+$experienceDisplay = !empty($experience) ? htmlspecialchars($experience) : 'Not Specified';
+$phoneDisplay      = !empty($phone) ? htmlspecialchars($phone) : 'Not Provided';
+$serviceDisplay    = htmlspecialchars($service);
+$nameDisplay       = htmlspecialchars($name);
+$emailDisplay      = htmlspecialchars($email);
+$messageDisplay    = !empty($message) ? nl2br(htmlspecialchars($message)) : '<em>No cover note provided.</em>';
+$timestamp         = date('d M Y, h:i A T');
+$ipAddress         = $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
 
-$subject = "New Client Enquiry: " . (!empty($company) ? $company : $name) . " (" . $service . ")";
+if ($enquiryType === 'applicant') {
+    $subject       = "New Applicant Resume: " . $name . " (" . $applicantRole . ")";
+    $headerSub     = "Applicant Resume Submission via pssglobal.co.in";
+    $badgeText     = "Applicant Resume";
+    $sectionTitle  = "Cover Note / Availability:";
+    $replySubject  = rawurlencode("Re: PSS Global Application - " . $name);
+    $detailRows    = "
+      <tr>
+        <td class='label'>Applicant Name:</td>
+        <td class='value'><strong>{$nameDisplay}</strong></td>
+      </tr>
+      <tr>
+        <td class='label'>Target Role / Skills:</td>
+        <td class='value'><strong>{$roleDisplay}</strong></td>
+      </tr>
+      <tr>
+        <td class='label'>Total Experience:</td>
+        <td class='value'>{$experienceDisplay}</td>
+      </tr>
+      <tr>
+        <td class='label'>Email Address:</td>
+        <td class='value'><a href='mailto:{$emailDisplay}' style='color:#2563eb;'>{$emailDisplay}</a></td>
+      </tr>
+      <tr>
+        <td class='label'>Contact Phone:</td>
+        <td class='value'><a href='tel:{$phoneDisplay}' style='color:#0f172a; text-decoration:none;'>{$phoneDisplay}</a></td>
+      </tr>
+      <tr>
+        <td class='label'>Attached Resume:</td>
+        <td class='value'>{$resumeFilenameDisplay} ({$resumeSizeDisplay})</td>
+      </tr>
+      <tr>
+        <td class='label'>Received At:</td>
+        <td class='value'>{$timestamp}</td>
+      </tr>";
+} else {
+    $subject       = "New Client Enquiry: " . (!empty($company) ? $company : $name) . " (" . $service . ")";
+    $headerSub     = "Incoming transmission via pssglobal.co.in";
+    $badgeText     = "New Lead";
+    $sectionTitle  = "Enquiry / Project Scope:";
+    $replySubject  = rawurlencode("Re: PSS Global Enquiry - " . (!empty($company) ? $company : $name));
+    $detailRows    = "
+      <tr>
+        <td class='label'>Client Name:</td>
+        <td class='value'><strong>{$nameDisplay}</strong></td>
+      </tr>
+      <tr>
+        <td class='label'>Organization / Company:</td>
+        <td class='value'>{$companyDisplay}</td>
+      </tr>
+      <tr>
+        <td class='label'>Work Email:</td>
+        <td class='value'><a href='mailto:{$emailDisplay}' style='color:#2563eb;'>{$emailDisplay}</a></td>
+      </tr>
+      <tr>
+        <td class='label'>Contact Phone:</td>
+        <td class='value'><a href='tel:{$phoneDisplay}' style='color:#0f172a; text-decoration:none;'>{$phoneDisplay}</a></td>
+      </tr>
+      <tr>
+        <td class='label'>Service Required:</td>
+        <td class='value'><strong>{$serviceDisplay}</strong></td>
+      </tr>
+      <tr>
+        <td class='label'>Received At:</td>
+        <td class='value'>{$timestamp}</td>
+      </tr>";
+}
 
 $htmlBody = "
 <!DOCTYPE html>
@@ -106,50 +241,27 @@ $htmlBody = "
 <body>
 <div class='email-container'>
   <div class='header'>
-    <h1>PSS Global — Website Client Enquiry</h1>
-    <p>Incoming transmission via pssglobal.co.in</p>
+    <h1>PSS Global &mdash; Website Submission</h1>
+    <p>{$headerSub}</p>
   </div>
   <div class='content'>
-    <div class='badge'>New Lead</div>
+    <div class='badge'>{$badgeText}</div>
     
     <table class='data-table'>
-      <tr>
-        <td class='label'>Client Name:</td>
-        <td class='value'><strong>{$nameDisplay}</strong></td>
-      </tr>
-      <tr>
-        <td class='label'>Organization / Company:</td>
-        <td class='value'>{$companyDisplay}</td>
-      </tr>
-      <tr>
-        <td class='label'>Work Email:</td>
-        <td class='value'><a href='mailto:{$emailDisplay}' style='color:#2563eb;'>{$emailDisplay}</a></td>
-      </tr>
-      <tr>
-        <td class='label'>Contact Phone:</td>
-        <td class='value'><a href='tel:{$phoneDisplay}' style='color:#0f172a; text-decoration:none;'>{$phoneDisplay}</a></td>
-      </tr>
-      <tr>
-        <td class='label'>Service Required:</td>
-        <td class='value'><strong>{$serviceDisplay}</strong></td>
-      </tr>
-      <tr>
-        <td class='label'>Received At:</td>
-        <td class='value'>{$timestamp}</td>
-      </tr>
+      {$detailRows}
     </table>
 
-    <div style='font-size: 13px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;'>Enquiry / Project Scope:</div>
+    <div style='font-size: 13px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;'>{$sectionTitle}</div>
     <div class='message-box'>
       {$messageDisplay}
     </div>
 
     <div style='text-align: center;'>
-      <a href='mailto:{$emailDisplay}?subject=Re:%20PSS%20Global%20Enquiry%20-%20{$companyDisplay}' class='action-btn'>Reply to {$nameDisplay} directly</a>
+      <a href='mailto:{$emailDisplay}?subject={$replySubject}' class='action-btn'>Reply to {$nameDisplay} directly</a>
     </div>
   </div>
   <div class='footer'>
-    Praneeth Soft Solutions (PSS Global) &bull; Lead Dispatch System<br>
+    Praneeth Soft Solutions (PSS Global) &bull; Dispatch System<br>
     IP: {$ipAddress} &bull; Dispatched via Resend API
   </div>
 </div>
@@ -164,6 +276,10 @@ $resendPayload = [
     'subject'  => $subject,
     'html'     => $htmlBody
 ];
+
+if (!empty($attachments)) {
+    $resendPayload['attachments'] = $attachments;
+}
 
 // 5. Send via Resend API cURL
 $ch = curl_init('https://api.resend.com/emails');
@@ -191,9 +307,12 @@ if ($curlError) {
 }
 
 if ($httpCode >= 200 && $httpCode < 300) {
+    $successMessage = ($enquiryType === 'applicant')
+        ? 'Thank you for applying. Your resume has been emailed directly to our recruitment team.'
+        : 'Thank you for reaching out. Your enquiry has been securely received by our leadership team and we will respond promptly.';
     echo json_encode([
         'success' => true,
-        'message' => 'Thank you for reaching out. Your enquiry has been securely received by our leadership team and we will respond promptly.'
+        'message' => $successMessage
     ]);
 } else {
     http_response_code($httpCode);
