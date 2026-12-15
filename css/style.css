@@ -1338,6 +1338,12 @@ h4 { font-size: 1.2rem; font-weight: 600; }
   margin-bottom: 8px;
 }
 
+@media (min-width: 769px) {
+  .client-card-title {
+    min-height: 2.6em;
+  }
+}
+
 .client-card-desc {
   font-size: 0.85rem;
   line-height: 1.55;
@@ -1901,6 +1907,16 @@ textarea.form-control {
   }
   .footer-brand {
     grid-column: 1 / -1;
+  }
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .footer-grid > div:last-child .footer-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 24px;
   }
 }
 
