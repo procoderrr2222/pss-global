@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=10.0">
+  <link rel="stylesheet" href="css/style.css?v=11.0">
 </head>
 <body>
 
@@ -103,9 +103,9 @@
     <!-- Header Banner -->
     <section class="section-py-sm bg-dark">
       <div class="container">
-        <div style="max-width: 800px;">
+        <div class="page-banner-copy">
           <div class="eyebrow dark">Industry Verticals</div>
-          <h1 style="color:#FFF; font-size:2.8rem; margin-bottom:16px;">Cross-Vertical Business Process Knowledge.</h1>
+          <h1 class="page-banner-title">Cross-Vertical Business Process Knowledge.</h1>
           <p class="lead" style="color:var(--text-inverted-muted);">
             What sets Praneeth Soft Solutions apart is our deep knowledge of business processes across core verticals and customer sectors.
           </p>
@@ -122,7 +122,7 @@
           <p class="lead">Knowledge of business processes in four primary operational spheres.</p>
         </div>
 
-        <div class="grid-4" style="margin-top:40px;">
+        <div class="grid-4 cards-subgrid-4">
           <!-- Vertical 1: Manufacturing -->
           <div class="service-card">
             <div class="service-card-icon">
@@ -130,7 +130,7 @@
             </div>
             <h3 class="service-card-title">Manufacturing</h3>
             <p class="service-card-desc">Workforce and process support addressing production schedules, shift-based staffing, and operational continuity.</p>
-            <div style="margin-top:auto; font-size:0.8rem; color:var(--text-secondary); padding-top:12px; border-top:1px solid var(--border-light);">
+            <div class="card-footer-divider">
               <strong>Relevance:</strong> Staffing a production line &amp; operational continuity
             </div>
           </div>
@@ -142,7 +142,7 @@
             </div>
             <h3 class="service-card-title">Trading</h3>
             <p class="service-card-desc">Staffing and business solutions aligned to trading and distribution business pace and commercial structure.</p>
-            <div style="margin-top:auto; font-size:0.8rem; color:var(--text-secondary); padding-top:12px; border-top:1px solid var(--border-light);">
+            <div class="card-footer-divider">
               <strong>Relevance:</strong> Distribution structure &amp; commercial pace
             </div>
           </div>
@@ -154,7 +154,7 @@
             </div>
             <h3 class="service-card-title">Retail</h3>
             <p class="service-card-desc">Frontline staffing, merchandise activities, and support for retail formats and point-of-sale environments.</p>
-            <div style="margin-top:auto; font-size:0.8rem; color:var(--text-secondary); padding-top:12px; border-top:1px solid var(--border-light);">
+            <div class="card-footer-divider">
               <strong>Relevance:</strong> Supporting retail rollouts &amp; POS merchandising
             </div>
           </div>
@@ -166,7 +166,7 @@
             </div>
             <h3 class="service-card-title">Construction</h3>
             <p class="service-card-desc">Workforce solutions aligned to project-based timelines, site requirements, and resourcing construction projects.</p>
-            <div style="margin-top:auto; font-size:0.8rem; color:var(--text-secondary); padding-top:12px; border-top:1px solid var(--border-light);">
+            <div class="card-footer-divider">
               <strong>Relevance:</strong> Resourcing construction projects &amp; timelines
             </div>
           </div>
@@ -183,13 +183,13 @@
           <p class="lead">Serving organizations across commercial sectors, Government, and international clients.</p>
         </div>
 
-        <div class="grid-4" style="margin-top:40px;">
+        <div class="grid-4 cards-subgrid-4">
           <!-- Sector 1: IT / ITES -->
           <div class="service-card">
             <span class="eyebrow" style="margin-bottom:8px;">Technology</span>
             <h3 class="service-card-title">IT / ITES</h3>
             <p class="service-card-desc">Long-standing staffing and payroll partnerships in technology and IT-enabled services.</p>
-            <div style="margin-top:auto; font-size:0.8rem; color:var(--pss-blue-600); font-weight:700;">10 Published References</div>
+            <div class="card-footer-stat">10 Published References</div>
           </div>
 
           <!-- Sector 2: FMCG -->
@@ -197,7 +197,7 @@
             <span class="eyebrow" style="margin-bottom:8px;">Consumer Goods</span>
             <h3 class="service-card-title">FMCG</h3>
             <p class="service-card-desc">Workforce, merchandising and business support for fast-moving consumer goods companies.</p>
-            <div style="margin-top:auto; font-size:0.8rem; color:var(--pss-blue-600); font-weight:700;">10 Published References</div>
+            <div class="card-footer-stat">10 Published References</div>
           </div>
 
           <!-- Sector 3: Government -->
@@ -205,7 +205,7 @@
             <span class="eyebrow" style="margin-bottom:8px;">Public Sector</span>
             <h3 class="service-card-title">Government</h3>
             <p class="service-card-desc">Staffing and operational engagements with Central and State government offices.</p>
-            <div style="margin-top:auto; font-size:0.8rem; color:var(--pss-blue-600); font-weight:700;">2 Published Offices</div>
+            <div class="card-footer-stat">2 Published Offices</div>
           </div>
 
           <!-- Sector 4: US Clients -->
@@ -213,7 +213,7 @@
             <span class="eyebrow" style="margin-bottom:8px;">International</span>
             <h3 class="service-card-title">US Clients</h3>
             <p class="service-card-desc">Staffing and business solutions extended to organizations in the United States.</p>
-            <div style="margin-top:auto; font-size:0.8rem; color:var(--pss-blue-600); font-weight:700;">4 Published References</div>
+            <div class="card-footer-stat">4 Published References</div>
           </div>
         </div>
       </div>
@@ -233,8 +233,8 @@
               Our deep understanding of business processes allows us to adapt our solutions to the distinct operating context of each sector and organization.
             </p>
             <div style="display:flex; gap:16px; flex-wrap:wrap;">
-              <a href="clients.html" class="btn btn-primary">View Client Directory</a>
-              <a href="contact.html" class="btn btn-outline">Enquire About Your Sector</a>
+              <a href="clients.html" class="btn btn-primary btn-pill">View Client Directory</a>
+              <a href="contact.html" class="btn btn-outline btn-pill">Enquire About Your Sector</a>
             </div>
           </div>
 
@@ -302,7 +302,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=10.0"></script>
+  <script src="js/main.js?v=11.0"></script>
 </body>
 </html>
 

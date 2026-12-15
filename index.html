@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=10.0">
+  <link rel="stylesheet" href="css/style.css?v=11.0">
 </head>
 <body>
 
@@ -166,21 +166,21 @@
     <section class="client-strip">
       <div class="container">
         <p class="client-strip-title">Our Clients &mdash; Stand as Our Brand Ambassadors</p>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:18px; align-items:center; justify-items:center; margin-top:20px; max-width:1100px; margin-left:auto; margin-right:auto;">
-          <a href="clients.html" style="background:#FFF; padding:10px 18px; border-radius:var(--radius-sm); border:1px solid var(--border-light); display:flex; align-items:center; justify-content:center; width:100%; height:62px;" title="Apple Inc.">
-            <img src="assets/clients/apple.svg" alt="Apple Inc." style="max-height:36px; width:auto;">
+        <div class="client-strip-logos">
+          <a href="clients.html" class="client-strip-item" title="Apple Inc.">
+            <img src="assets/clients/apple.svg" alt="Apple Inc.">
           </a>
-          <a href="clients.html" style="background:#FFF; padding:10px 18px; border-radius:var(--radius-sm); border:1px solid var(--border-light); display:flex; align-items:center; justify-content:center; width:100%; height:62px;" title="Blue Cross Blue Shield">
-            <img src="assets/clients/bcbs.svg" alt="Blue Cross Blue Shield" style="max-height:32px; width:auto;">
+          <a href="clients.html" class="client-strip-item" title="Blue Cross Blue Shield">
+            <img src="assets/clients/bcbs.svg" alt="Blue Cross Blue Shield" style="max-height:32px;">
           </a>
-          <a href="clients.html" style="background:#FFF; padding:10px 18px; border-radius:var(--radius-sm); border:1px solid var(--border-light); display:flex; align-items:center; justify-content:center; width:100%; height:62px;" title="Persistent Systems">
-            <img src="assets/clients/persistent.svg" alt="Persistent Systems" style="max-height:32px; width:auto;">
+          <a href="clients.html" class="client-strip-item" title="Persistent Systems">
+            <img src="assets/clients/persistent.svg" alt="Persistent Systems" style="max-height:32px;">
           </a>
-          <a href="clients.html" style="background:#FFF; padding:10px 18px; border-radius:var(--radius-sm); border:1px solid var(--border-light); display:flex; align-items:center; justify-content:center; width:100%; height:62px;" title="Eveready">
-            <img src="assets/clients/eveready.svg" alt="Eveready" style="max-height:32px; width:auto;">
+          <a href="clients.html" class="client-strip-item" title="Eveready">
+            <img src="assets/clients/eveready.svg" alt="Eveready" style="max-height:32px;">
           </a>
-          <a href="clients.html" style="background:#FFF; padding:10px 18px; border-radius:var(--radius-sm); border:1px solid var(--border-light); display:flex; align-items:center; justify-content:center; width:100%; height:62px;" title="Century Plywood">
-            <img src="assets/clients/centuryply.svg" alt="Century Plywood" style="max-height:32px; width:auto;">
+          <a href="clients.html" class="client-strip-item" title="Century Plywood">
+            <img src="assets/clients/centuryply.svg" alt="Century Plywood" style="max-height:32px;">
           </a>
         </div>
         <div style="text-align:center; margin-top:22px;">
@@ -298,25 +298,25 @@
           <p class="lead">Providing staffing, payroll, and business solutions tailored to client operating context.</p>
         </div>
 
-        <div class="grid-2" style="max-width:860px; margin:40px auto 0;">
+        <div class="grid-2 cards-subgrid-4" style="max-width:860px; margin:0 auto;">
           <div class="service-card">
-            <span class="eyebrow" style="margin-bottom:8px;">Domestic Practice</span>
+            <span class="eyebrow">Domestic Practice</span>
             <h3 class="service-card-title">India Engagements</h3>
             <p class="service-card-desc">
               Supporting commercial enterprises, FMCG leaders, and Government institutions across India with permanent staffing, contract talent, payroll processing, and business solutions.
             </p>
-            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: auto; padding-top:12px; border-top:1px solid var(--border-light);">
+            <div class="card-footer-divider">
               <div><strong>Client Verticals:</strong> IT/ITES, FMCG, Government, Manufacturing, Trading, Retail, Construction</div>
             </div>
           </div>
 
           <div class="service-card">
-            <span class="eyebrow" style="margin-bottom:8px;">International Practice</span>
+            <span class="eyebrow">International Practice</span>
             <h3 class="service-card-title">US Clients</h3>
             <p class="service-card-desc">
               Staffing and business solutions extended to organizations in the United States, providing the right people and talent solutions for healthcare, technology, and enterprise staffing firms.
             </p>
-            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: auto; padding-top:12px; border-top:1px solid var(--border-light);">
+            <div class="card-footer-divider">
               <div><strong>Published References:</strong> Envera, Persistent, Blue Cross Blue Shield, Accuro Group</div>
             </div>
           </div>
@@ -367,7 +367,7 @@
           </div>
 
           <!-- Right Column: Integrated Company Enquiry & Applicant Resume Form -->
-          <div style="background:#FFF; padding:40px; border-radius:var(--radius-lg); border:1px solid var(--border-light); box-shadow:var(--shadow-md);">
+          <div class="form-card">
             <div class="eyebrow" id="form-eyebrow" style="margin-bottom:8px;">Client Enquiry</div>
             <h2 id="form-heading" style="font-size:1.6rem; margin-bottom:12px;">Submit Your Requirement</h2>
             <p id="form-subtitle" style="font-size:0.925rem; color:var(--text-secondary); line-height:1.6; margin-bottom:22px;">
@@ -390,7 +390,7 @@
             <form id="enquiry-form" method="POST" action="send-enquiry.php" enctype="multipart/form-data" novalidate>
               <input type="hidden" id="enquiry_type" name="enquiry_type" value="company">
 
-              <div class="grid-2" style="gap:16px; margin-bottom:0;">
+              <div class="form-row-2">
                 <div class="form-group">
                   <label for="name" class="form-label">Full Name <span style="color:#DC2626;">*</span></label>
                   <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Rajesh Kumar" required>
@@ -405,7 +405,7 @@
                 </div>
               </div>
 
-              <div class="grid-2" style="gap:16px; margin-bottom:0;">
+              <div class="form-row-2">
                 <div class="form-group">
                   <label for="email" id="email-label" class="form-label">Work Email <span style="color:#DC2626;">*</span></label>
                   <input type="email" id="email" name="email" class="form-control" placeholder="rajesh@example.com" required>
@@ -543,6 +543,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=10.0"></script>
+  <script src="js/main.js?v=11.0"></script>
 </body>
 </html>

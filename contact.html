@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=10.0">
+  <link rel="stylesheet" href="css/style.css?v=11.0">
 </head>
 <body>
 
@@ -103,9 +103,9 @@
     <!-- Page Header Banner -->
     <section class="section-py-sm bg-dark">
       <div class="container">
-        <div style="max-width: 760px;">
+        <div class="page-banner-copy">
           <div class="eyebrow dark">Connect With Us</div>
-          <h1 style="color:#FFF; font-size:2.8rem; margin-bottom:14px;">Contact Praneeth Soft Solutions.</h1>
+          <h1 class="page-banner-title">Contact Praneeth Soft Solutions.</h1>
           <p class="lead" style="color:var(--text-inverted-muted);">
             Get in touch to discuss your staffing, payroll, or business solution requirements. We adapt our offerings to your organization's exact needs.
           </p>
@@ -119,7 +119,7 @@
         <div class="grid-2" style="align-items:start;">
 
           <!-- Left Column: Integrated Company Enquiry & Applicant Resume Form (Powered by Resend) -->
-          <div style="background:#FFF; padding:40px; border-radius:var(--radius-lg); border:1px solid var(--border-light); box-shadow:var(--shadow-md);">
+          <div class="form-card">
             <div class="eyebrow" id="form-eyebrow" style="margin-bottom:8px;">Client Enquiry</div>
             <h2 id="form-heading" style="font-size:1.6rem; margin-bottom:12px;">Submit Your Requirement</h2>
             <p id="form-subtitle" style="font-size:0.925rem; color:var(--text-secondary); line-height:1.6; margin-bottom:22px;">
@@ -142,7 +142,7 @@
             <form id="enquiry-form" method="POST" action="send-enquiry.php" enctype="multipart/form-data" novalidate>
               <input type="hidden" id="enquiry_type" name="enquiry_type" value="company">
 
-              <div class="grid-2" style="gap:16px; margin-bottom:0;">
+              <div class="form-row-2">
                 <div class="form-group">
                   <label for="name" class="form-label">Full Name <span style="color:#DC2626;">*</span></label>
                   <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Rajesh Kumar" required>
@@ -157,7 +157,7 @@
                 </div>
               </div>
 
-              <div class="grid-2" style="gap:16px; margin-bottom:0;">
+              <div class="form-row-2">
                 <div class="form-group">
                   <label for="email" id="email-label" class="form-label">Work Email <span style="color:#DC2626;">*</span></label>
                   <input type="email" id="email" name="email" class="form-control" placeholder="rajesh@example.com" required>
@@ -349,7 +349,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=10.0"></script>
+  <script src="js/main.js?v=11.0"></script>
 </body>
 </html>
 
