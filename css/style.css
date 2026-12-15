@@ -788,93 +788,115 @@ h4 { font-size: 1.2rem; font-weight: 600; }
 }
 
 /* ==========================================================================
-   HERO METRICS / TRUST BADGES (SIDE-BY-SIDE APPLE INSET STRIP)
-   4-Column Equal Grid with Hairline Dividers & Baseline Alignment
+   HERO METRICS / TRUST BADGES (SYMMETRIC APPLE INSET STRIP)
+   4-Column Equal Grid on Desktop, 2x2 Grid on Mobile, Centered Hairlines
    ========================================================================== */
 .hero-trust-badges {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
   align-items: stretch;
-  padding: 18px 22px;
+  padding: 18px 6px;
   margin-top: 36px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.045);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 16px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12),
               0 8px 24px -6px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
 }
 
 .trust-badge-item {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  min-width: 0; /* Prevents overflow issues */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4px 12px;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .trust-badge-item:not(:last-child) {
-  padding-right: 14px;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .trust-badge-num {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-heading);
-  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-size: clamp(1.15rem, 1.75vw, 1.5rem);
   font-weight: 800;
   color: #FFFFFF;
-  line-height: 1.1;
-  letter-spacing: -0.02em; /* 15 Typography */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .trust-badge-label {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-body);
-  font-size: clamp(0.66rem, 0.85vw, 0.74rem);
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.65);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  line-height: 1.25;
+  font-size: clamp(0.72rem, 0.85vw, 0.78rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.74);
+  letter-spacing: 0.005em;
+  line-height: 1.3;
+  max-width: 100%;
+}
+
+@media (max-width: 1040px) {
+  .hero-trust-badges {
+    max-width: 640px;
+  }
 }
 
 @media (max-width: 640px) {
   .hero-trust-badges {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    padding: 12px 10px;
-    border-radius: 12px;
-    margin-top: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 6px;
+    border-radius: 14px;
+    margin-top: 28px;
+  }
+  .trust-badge-item {
+    padding: 14px 12px;
+    border-right: none;
   }
   .trust-badge-item:not(:last-child) {
-    padding-right: 6px;
+    border-right: none;
+  }
+  .trust-badge-item:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.11);
+  }
+  .trust-badge-item:nth-child(-n+2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
   }
   .trust-badge-num {
-    font-size: 1.05rem;
+    font-size: 1.3rem;
+    margin-bottom: 4px;
   }
   .trust-badge-label {
-    font-size: 0.58rem;
-    letter-spacing: 0.02em;
+    font-size: 0.76rem;
   }
 }
 
-@media (max-width: 380px) {
-  .hero-trust-badges {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-    padding: 10px 6px;
-  }
-  .trust-badge-item:not(:last-child) {
-    padding-right: 4px;
+@media (max-width: 360px) {
+  .trust-badge-item {
+    padding: 12px 8px;
   }
   .trust-badge-num {
-    font-size: 0.95rem;
+    font-size: 1.15rem;
   }
   .trust-badge-label {
-    font-size: 0.52rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .hero-trust-badges {
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 
