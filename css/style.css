@@ -1597,7 +1597,7 @@ textarea.form-control {
 .tab-controls,
 .segmented-control {
   display: inline-flex;
-  background: var(--pss-slate-100);
+  background: #F1F5F9;
   border: 1px solid var(--border-light);
   padding: 4px;
   border-radius: var(--radius-md);
@@ -1633,20 +1633,52 @@ textarea.form-control {
   box-shadow: var(--shadow-sm);
 }
 
-/* Integrated Company / Applicant Form Switch & Resume Upload */
+/* Integrated Company / Applicant Form Switch (Two Separate Boxes) */
 .enquiry-mode-switch {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   margin-bottom: 24px;
   overflow: visible;
 }
 
 .enquiry-mode-switch .segmented-btn {
   text-align: center;
-  padding: 10px 12px;
+  padding: 12px 14px;
   white-space: normal;
   line-height: 1.25;
+  border-radius: var(--radius-md);
+  background: #E2E8F0;
+  border: 1.5px solid #CBD5E1;
+  color: var(--text-secondary);
+  font-weight: 600;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out, box-shadow 180ms ease-out, transform 120ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .enquiry-mode-switch .segmented-btn:not(.active):hover {
+    background: #D7E0EB;
+    border-color: #94A3B8;
+    color: var(--text-primary);
+  }
+}
+
+.enquiry-mode-switch .segmented-btn.active {
+  background: #FFFFFF;
+  color: var(--pss-blue-700);
+  border-color: var(--pss-blue-600);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14), 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.enquiry-mode-switch .segmented-btn:active {
+  transform: scale(0.98);
 }
 
 .resume-dropzone {
